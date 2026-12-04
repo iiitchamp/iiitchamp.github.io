@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rajesh Kumar — Lead Data Engineer, Consultant & Career Coach. Research publications, freelance data engineering, technical consulting, and career services.">
+  <title>Rajesh Kumar — Lead Data Engineer & Consultant</title>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'dark';
+        if (!['dark','light','eye'].includes(t)) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ============================================================
+       THEME TOKENS
+       ============================================================ */
+    :root, [data-theme="dark"] {
+      --bg: #0b0f19; --bg-2: #0e1524; --surface: #111827; --surface-2: #1a2332;
+      --border: #1f2d3d; --text: #e5e7eb; --text-muted: #9ca3af;
+      --accent: #00c9a7; --accent-2: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #00c9a7, #3b82f6);
+      --glow: rgba(0,201,167,.14); --grid-line: rgba(255,255,255,.035);
+      --avatar-text: #0b0f19; --cursor-dot: #00c9a7; --cursor-ring: rgba(0,201,167,.55);
+      --shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --bg-2: #eef2f7; --surface: #ffffff; --surface-2: #f1f5f9;
+      --border: #e2e8f0; --text: #0f172a; --text-muted: #64748b;
+      --accent: #0891b2; --accent-2: #2563eb;
+      --accent-gradient: linear-gradient(135deg, #0891b2, #2563eb);
+      --glow: rgba(8,145,178,.10); --grid-line: rgba(15,23,42,.04);
+      --avatar-text: #ffffff; --cursor-dot: #0891b2; --cursor-ring: rgba(8,145,178,.45);
+      --shadow: 0 10px 30px rgba(15,23,42,.08);
+    }
+    [data-theme="eye"] {
+      --bg: #e9e3d5; --bg-2: #e2dac8; --surface: #f6f1e5; --surface-2: #ede6d6;
+      --border: #d4cbb8; --text: #3d3528; --text-muted: #6b6353;
+      --accent: #2d8b6f; --accent-2: #4a6fa5;
+      --accent-gradient: linear-gradient(135deg, #2d8b6f, #4a6fa5);
+      --glow: rgba(45,139,111,.14); --grid-line: rgba(61,53,40,.05);
+      --avatar-text: #f6f1e5; --cursor-dot: #2d8b6f; --cursor-ring: rgba(45,139,111,.45);
+      --shadow: 0 8px 24px rgba(61,53,40,.10);
+    }
+
+    /* ============================================================
+       RESET & GLOBAL
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --radius: 14px; --max-width: 1120px; --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      transition: background-color .35s, color .35s;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none; z-index: 0;
+      animation: gridShift 40s linear infinite;
+    }
+    @keyframes gridShift { 0%{transform:translate(0,0)} 100%{transform:translate(60px,60px)} }
+    body > * { position: relative; z-index: 1; }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity .2s; }
+    a:hover { opacity: .85; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 4rem 0; }
+    .section-title { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 2rem; position: relative; display: inline-block; }
+    .section-title::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 50px; height: 3px; background: var(--accent-gradient); border-radius: 2px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow);
+      transition: transform .25s, border-color .25s, background-color .35s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tag {
+      display: inline-block; padding: .25rem .75rem; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 999px; font-size: .8rem;
+      color: var(--text-muted); margin: .2rem; transition: background-color .35s, color .2s, border-color .35s;
+    }
+    .tag:hover { color: var(--accent); border-color: var(--accent); }
+    .btn {
+      display: inline-block; padding: .7rem 1.6rem; border-radius: 999px;
+      font-weight: 600; font-size: .95rem; border: none; cursor: pointer;
+      transition: transform .2s, opacity .2s, box-shadow .2s; text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: .95; box-shadow: 0 8px 24px var(--glow); }
+    .btn-primary { background: var(--accent-gradient); color: var(--avatar-text); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       CUSTOM CURSOR
+       ============================================================ */
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+      border-radius: 50%; transform: translate(-50%, -50%); will-change: transform;
+    }
+    .cursor-dot { width: 8px; height: 8px; background: var(--cursor-dot); box-shadow: 0 0 12px var(--cursor-dot); }
+    .cursor-ring { width: 38px; height: 38px; border: 1.5px solid var(--cursor-ring); transition: width .2s, height .2s, border-color .2s; }
+    .cursor-ring.hovering { width: 60px; height: 60px; border-color: var(--accent); }
+    body.cursor-enabled, body.cursor-enabled a, body.cursor-enabled button { cursor: none; }
+    @media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none !important; } body.cursor-enabled, body.cursor-enabled a, body.cursor-enabled button { cursor: auto; } }
+    @media (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { display: none !important; } body::before { animation: none; } }
+
+    /* ============================================================
+       SCROLL PROGRESS
+       ============================================================ */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent-gradient); z-index: 200; transition: width .1s linear; }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: background-color .35s, border-color .35s; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 1rem; }
+    .nav-logo { font-weight: 800; font-size: 1.2rem; color: var(--text); letter-spacing: -.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: .9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: .6rem; }
+    .theme-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; cursor: pointer; transition: transform .2s, border-color .2s; }
+    .theme-btn:hover { transform: rotate(15deg); border-color: var(--accent); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--border); padding: 1.5rem; display: none; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 4rem 0; }
+    .hero::before { content: ''; position: absolute; top: -30%; right: -15%; width: 600px; height: 600px; background: radial-gradient(circle, var(--glow), transparent 70%); border-radius: 50%; pointer-events: none; animation: pulseGlow 8s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.15);opacity:1} }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+    .hero-eyebrow { color: var(--accent); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: .8rem; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 1rem; }
+    .hero h1 span { background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--text-muted); font-size: clamp(.95rem, 2vw, 1.1rem); max-width: 540px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .hero-meta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; color: var(--text-muted); font-size: .85rem; }
+    .hero-meta a { color: var(--text-muted); } .hero-meta a:hover { color: var(--accent); }
+    .hero-meta strong { color: var(--text); }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; box-shadow: var(--shadow); }
+    .hero-card .avatar { width: 110px; height: 110px; border-radius: 50%; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; font-weight: 800; color: var(--avatar-text); margin: 0 auto 1.2rem; box-shadow: 0 8px 30px var(--glow); }
+    .hero-card h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+    .hero-card p { color: var(--text-muted); font-size: .9rem; }
+    .social-row { margin-top: 1.2rem; display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap; }
+    .social-btn { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); transition: transform .2s, color .2s, border-color .2s; }
+    .social-btn:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    @media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-sub { margin-left: auto; margin-right: auto; } .hero-actions { justify-content: center; } .hero-meta { justify-content: center; } .hero-card { max-width: 340px; margin: 0 auto; } }
+
+    /* ============================================================
+       ABOUT / STATS
+       ============================================================ */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+    .about-text { color: var(--text-muted); font-size: .98rem; line-height: 1.8; } .about-text strong { color: var(--text); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; text-align: center; box-shadow: var(--shadow); }
+    .stat-card .num { font-size: 1.8rem; font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-card .label { font-size: .8rem; color: var(--text-muted); margin-top: .3rem; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .about-stats { grid-template-columns: 1fr 1fr; } }
+
+    /* ============================================================
+       TIMELINE
+       ============================================================ */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent); }
+    .timeline-item { position: relative; margin-bottom: 2.2rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -2rem; top: .35rem; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 3px var(--accent); }
+    .timeline-item .meta { font-size: .8rem; color: var(--accent); font-weight: 600; margin-bottom: .2rem; letter-spacing: .5px; }
+    .timeline-item h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+    .timeline-item .company { color: var(--text-muted); font-size: .88rem; font-weight: 500; margin-bottom: .6rem; }
+    .timeline-item p { color: var(--text-muted); font-size: .9rem; }
+
+    /* ============================================================
+       SKILLS / EDUCATION / PUBLICATIONS
+       ============================================================ */
+    .skills-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .skill-group h3 { font-size: .95rem; margin-bottom: .8rem; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; }
+    .skill-group .tags { display: flex; flex-wrap: wrap; gap: .1rem; }
+
+    .edu-grid, .pub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .edu-item h3 { font-size: 1rem; margin-bottom: .2rem; }
+    .edu-item .inst { color: var(--text-muted); font-size: .85rem; }
+    .edu-item .year { color: var(--accent); font-size: .8rem; font-weight: 600; margin-top: .3rem; }
+    .cert-list { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pub-item h3 { font-size: .95rem; margin-bottom: .2rem; }
+    .pub-item .venue { color: var(--text-muted); font-size: .82rem; }
+    .pub-links { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pub-links a { font-size: .82rem; font-weight: 600; color: var(--accent); }
+    .pub-links a:hover { text-decoration: underline; }
+    .pub-links .cert-link { color: var(--text-muted); }
+    .pub-links .cert-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       DOWNLOADS
+       ============================================================ */
+    .downloads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .download-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .25s, border-color .25s; }
+    .download-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .download-card .icon { font-size: 2rem; margin-bottom: .8rem; }
+    .download-card h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+    .download-card p { color: var(--text-muted); font-size: .9rem; flex: 1; margin-bottom: 1.2rem; }
+
+    /* ============================================================
+       SERVICES
+       ============================================================ */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .25s, border-color .25s; }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .service-card p { color: var(--text-muted); font-size: .9rem; flex: 1; margin-bottom: 1.2rem; }
+    .service-card .price { font-size: .85rem; color: var(--accent); font-weight: 600; margin-bottom: .8rem; }
+    .service-card .btn { width: 100%; }
+    .topmate-banner { margin-top: 2rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; box-shadow: var(--shadow); }
+    .topmate-banner p { color: var(--text-muted); font-size: .9rem; }
+
+    /* ============================================================
+       FORMS
+       ============================================================ */
+    .form-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); transition: background-color .35s, border-color .35s; }
+    .form-panel h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+    .form-panel .sub { color: var(--text-muted); font-size: .85rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .35rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: .8rem 1rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font); font-size: .92rem; outline: none; transition: border-color .2s, background-color .35s, color .35s; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-note { font-size: .78rem; color: var(--text-muted); margin-top: .8rem; text-align: center; }
+    .form-success { display: none; margin-top: 1rem; padding: .8rem 1rem; background: var(--glow); border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; font-size: .88rem; text-align: center; }
+    .form-success.show { display: block; }
+    @media (max-width: 768px) { .form-wrapper { grid-template-columns: 1fr; } .form-panel { padding: 1.4rem; } .form-group input, .form-group textarea, .form-group select { font-size: 16px; } }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 0; text-align: center; transition: border-color .35s; }
+    footer p { color: var(--text-muted); font-size: .85rem; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: 1rem; }
+    .footer-links a { color: var(--text-muted); font-size: .85rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-social { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1rem; }
+
+    /* ============================================================
+       BACK TO TOP
+       ============================================================ */
+    .back-top { position: fixed; bottom: 24px; right: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--accent-gradient); color: var(--avatar-text); border: none; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px var(--glow); opacity: 0; transform: translateY(20px); transition: opacity .25s, transform .25s; z-index: 150; }
+    .back-top.show { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       WHATSAPP WIDGET  (NEW)
+       ============================================================ */
+    .wa-widget {
+      position: fixed; left: 20px; bottom: 20px; z-index: 160;
+      display: flex; flex-direction: column; align-items: flex-start; gap: .6rem;
+    }
+    .wa-fab {
+      width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(37,211,102,.45); position: relative;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-fab:hover { transform: scale(1.07); box-shadow: 0 14px 34px rgba(37,211,102,.6); }
+    .wa-fab svg { width: 30px; height: 30px; fill: currentColor; }
+    .wa-fab::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid #25D366; animation: waPulse 2.4s ease-out infinite;
+    }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .wa-fab::after { animation: none; } }
+
+    .wa-panel {
+      width: min(330px, calc(100vw - 40px)); max-height: min(70vh, 520px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+      opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .wa-panel.open { opacity: 1; transform: none; pointer-events: auto; }
+    .wa-panel-head { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; background: #075E54; color: #fff; }
+    .wa-panel-head .wa-dot { width: 9px; height: 9px; border-radius: 50%; background: #25D366; box-shadow: 0 0 0 3px rgba(37,211,102,.25); flex: 0 0 auto; }
+    .wa-panel-head strong { display: block; font-size: .92rem; line-height: 1.2; }
+    .wa-panel-head small { display: block; font-size: .72rem; opacity: .8; }
+    .wa-close { margin-left: auto; background: transparent; border: none; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; opacity: .8; }
+    .wa-close:hover { opacity: 1; }
+    .wa-panel-body { padding: .9rem; overflow-y: auto; }
+    .wa-hint { font-size: .78rem; color: var(--text-muted); margin-bottom: .6rem; }
+    .wa-list { display: flex; flex-direction: column; gap: .35rem; }
+    .wa-list a {
+      display: flex; align-items: center; gap: .5rem; padding: .55rem .7rem; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-size: .84rem; transition: border-color .2s, color .2s, transform .2s;
+    }
+    .wa-list a:hover { border-color: #25D366; color: var(--accent); transform: translateX(3px); }
+    .wa-list a::before { content: '💬'; font-size: .85rem; }
+    .wa-list a.wa-alt { background: transparent; border-style: dashed; justify-content: center; font-weight: 600; }
+    .wa-list a.wa-alt::before { content: '📝'; }
+
+    /* WhatsApp buttons inside cards / hero */
+    .btn-wa { background: #25D366; color: #06281a; border: none; }
+    .btn-wa:hover { box-shadow: 0 8px 24px rgba(37,211,102,.45); }
+    .service-card .btn-wa { width: 100%; margin-top: .55rem; }
+    .btn-wa svg { width: 15px; height: 15px; fill: currentColor; vertical-align: -2px; margin-right: .4rem; }
+
+    @media (max-width: 480px) {
+      .wa-widget { left: 14px; bottom: 14px; }
+      .wa-fab { width: 52px; height: 52px; }
+      .wa-fab svg { width: 27px; height: 27px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">Rajesh<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#publications">Research</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#inquiry">Inquiry</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">🌙</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">Lead Data Engineer · Consultant · Career Coach</p>
+        <h1>Hi, I'm <span>Rajesh Kumar</span>.</h1>
+        <p class="hero-sub">Results-driven Data Engineer with 6+ years of experience building scalable, end-to-end data solutions across Azure, AWS, and GCP. I also help professionals transition into data careers and consult on freelance data projects.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explore Services</a>
+          <a href="#downloads" class="btn btn-outline">Download Resume</a>
+          <a href="https://wa.me/918810841429?text=Hi%20Rajesh%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp Me</a>
+        </div>
+        <div class="hero-meta">
+          <a href="tel:+918810841429">📞 <strong>+91 8810841429</strong></a>
+          <a href="mailto:notify2rajesh@gmail.com">✉️ <strong>notify2rajesh@gmail.com</strong></a>
+          <span>📍 <strong>Sonbhadra, UP, India</strong></span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="avatar">RK</div>
+        <h3>Rajesh Kumar</h3>
+        <p>Lead Data Engineer @ MasterCard</p>
+        <p style="margin-top:.6rem;font-size:.82rem;">Snowflake · Databricks · PySpark · Kafka · Azure · AWS · GCP</p>
+        <div class="social-row">
+          <a class="social-btn" href="https://github.com/iiitchamp" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.77 1.06.77 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+          <a class="social-btn" href="https://linkedin.com/in/krajesh07" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.4v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          <a class="social-btn" href="https://topmate.io/krajesh" target="_blank" rel="noopener" aria-label="Topmate" title="Topmate"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm0 4.84L19.1 19H4.9L12 6.84zM11 10h2v4h-2zm0 5h2v2h-2z"/></svg></a>
+          <a class="social-btn" href="https://wa.me/918810841429" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 0 0 5 1.27c5.55 0 10.05-4.5 10.05-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.34a8.3 8.3 0 0 1-4.24-1.16l-.3-.18-3 .79.8-2.93-.2-.31a8.29 8.29 0 0 1-1.27-4.42c0-4.6 3.75-8.34 8.36-8.34a8.34 8.34 0 0 1 0 16.68zm4.6-6.24c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.56.12-.17.25-.65.81-.8.98-.14.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.01-.39.11-.51.11-.11.25-.29.38-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.52.6.19 1.14.16 1.57.1.48-.08 1.48-.61 1.68-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.48-.29z"/></svg></a>
+          <a class="social-btn" href="mailto:notify2rajesh@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+          <a class="social-btn" href="tel:+918810841429" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg></a>
+          <a class="social-btn" href="https://iiitchamp.github.io" target="_blank" rel="noopener" aria-label="Website" title="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-3a15.6 15.6 0 0 0-1.38-3.56A8.02 8.02 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.13 8.13 0 0 1 0-4h3.44a16.6 16.6 0 0 0-.14 2c0 .68.05 1.34.14 2H4.26zm.81 2h3a15.6 15.6 0 0 0 1.38 3.56A8.02 8.02 0 0 1 5.07 16zm3-8h-3a8.02 8.02 0 0 1 4.38-3.56A15.6 15.6 0 0 0 8.07 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.34.16-2h4.68c.1.66.16 1.32.16 2 0 .68-.06 1.34-.16 2zm.19 5.56A15.6 15.6 0 0 0 15.91 16h3a8.02 8.02 0 0 1-4.38 3.56zM16.3 14a16.6 16.6 0 0 0 .14-2c0-.68-.05-1.34-.14-2h3.44a8.13 8.13 0 0 1 0 4h-3.44z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I am a <strong>Lead Data Engineer at MasterCard</strong> with a proven track record of designing and delivering enterprise-grade data platforms. My expertise spans the full modern data stack — from cloud data warehousing (<strong>Snowflake, Redshift</strong>) and big data processing (<strong>PySpark, Scala, Databricks</strong>) to orchestration (<strong>ADF, Airflow</strong>) and real-time streaming (<strong>Kafka, Structured Streaming</strong>).</p>
+          <p style="margin-top:1rem;">Beyond engineering, I am deeply passionate about <strong>knowledge sharing and career mentorship</strong>. I have guided dozens of professionals into data engineering roles through structured counselling, interview preparation, and resume optimization. I also take on selective freelance consulting projects where I can add measurable value to data-driven organizations.</p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card"><div class="num">6+</div><div class="label">Years Experience</div></div>
+          <div class="stat-card"><div class="num">3</div><div class="label">Cloud Platforms</div></div>
+          <div class="stat-card"><div class="num">5</div><div class="label">Research Papers</div></div>
+          <div class="stat-card"><div class="num">30+</div><div class="label">Team Members Led</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title reveal">Professional Experience</h2>
+      <div class="timeline reveal">
+        <div class="timeline-item"><div class="meta">Jun 2026 – Present</div><h3>Lead Data Engineer</h3><div class="company">MasterCard (via Quesscorp) · Sonbhadra / Remote</div><p>Architected a trust intelligence framework integrating TrueBiz and RiskRecon data. Led cross-functional teams. Built scalable pipelines and inference workflows using Databricks on AWS, MLflow, and Mosaic AI. Developed REST-based inference endpoints integrated with Mastercard's legacy MATCH platform.</p></div>
+        <div class="timeline-item"><div class="meta">Jun 2025 – May 2026</div><h3>Senior Data Engineer II</h3><div class="company">Syneos Health (via KPI Partners) · Remote</div><p>Led 20 data engineers and 10 analysts on Azure Data Lake Gen2, Databricks, and Snowflake. Implemented real-time Kafka/Structured Streaming pipelines. Championed cost optimization across ADF, Databricks, and ADLS. Hands-on with GenAI, Agentic AI, Terraform, dbt tests, and AWS Lambda/Glue.</p></div>
+        <div class="timeline-item"><div class="meta">Sep 2024 – Mar 2025</div><h3>Senior Data Engineer</h3><div class="company">Gartner (via Bitwise Solutions) · Remote</div><p>Built ETL pipelines with ADF, developed Databricks workflows using PySpark and SQL, and implemented CI/CD pipelines. Automated alerts via Azure Logic Apps and managed Snowflake integration.</p></div>
+        <div class="timeline-item"><div class="meta">Jul 2022 – Sep 2024</div><h3>Data Engineer</h3><div class="company">McKesson (via Tech Mahindra) · Remote</div><p>Scalable data storage on ADLS Gen2, ETL pipelines with ADF, Databricks processing with PySpark, and Snowflake integration. Also AWS Data Engineer on Glue, Lambda, Kinesis, Redshift, and Azkaban.</p></div>
+        <div class="timeline-item"><div class="meta">Feb 2022 – Jul 2022</div><h3>Python Developer (Intern)</h3><div class="company">Tech Mahindra · Remote</div><p>Developed automation scripts in Python, built ETL pipelines, and created Power BI dashboards. Migrated 20+ client projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">Technical Skills</h2>
+      <div class="skills-groups reveal">
+        <div class="skill-group"><h3>Languages &amp; Frameworks</h3><div class="tags"><span class="tag">Python</span><span class="tag">Scala</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">PySpark</span><span class="tag">Pandas</span></div></div>
+        <div class="skill-group"><h3>Big Data &amp; Streaming</h3><div class="tags"><span class="tag">Apache Spark</span><span class="tag">Kafka</span><span class="tag">Structured Streaming</span><span class="tag">Hive</span><span class="tag">Hadoop</span><span class="tag">Databricks</span><span class="tag">Kinesis</span></div></div>
+        <div class="skill-group"><h3>Cloud Platforms</h3><div class="tags"><span class="tag">Azure (ADLS, ADF, Databricks, Logic Apps)</span><span class="tag">AWS (S3, Redshift, Glue, Lambda, Kinesis)</span><span class="tag">GCP</span></div></div>
+        <div class="skill-group"><h3>Databases &amp; Warehousing</h3><div class="tags"><span class="tag">Snowflake</span><span class="tag">Redshift</span><span class="tag">MySQL</span><span class="tag">Cassandra</span><span class="tag">DynamoDB</span><span class="tag">SQL Server</span></div></div>
+        <div class="skill-group"><h3>DevOps &amp; Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">CI/CD</span><span class="tag">Jenkins</span><span class="tag">Azkaban</span><span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Terraform</span></div></div>
+        <div class="skill-group"><h3>BI &amp; Visualization</h3><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">MicroStrategy</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <h2 class="section-title reveal">Education &amp; Certifications</h2>
+      <div class="edu-grid reveal">
+        <div class="card edu-item"><h3>Doctor of Business Administration (DBA) — AI/ML</h3><div class="inst">Rushford Business School, Switzerland</div><div class="year">2026 – Present</div></div>
+        <div class="card edu-item"><h3>M.Tech (IT)</h3><div class="inst">NIT Raipur</div><div class="year">2020 – 2022 · 7.80 CGPA</div></div>
+        <div class="card edu-item"><h3>B.Tech (CSE)</h3><div class="inst">IIIT Senapati, Manipur</div><div class="year">2015 – 2019 · 6.33 CGPA</div></div>
+      </div>
+      <h3 style="margin-top:2.5rem;margin-bottom:1rem;font-size:1rem;" class="reveal">Selected Certifications</h3>
+      <div class="cert-list reveal">
+        <span class="tag">Flask Python</span><span class="tag">Spark: PySpark</span><span class="tag">Kafka Basics</span><span class="tag">Databricks</span><span class="tag">Data Science Foundations</span><span class="tag">Hadoop: MapReduce</span><span class="tag">Machine Learning using Python</span><span class="tag">Cloud Computing</span><span class="tag">Django</span><span class="tag">SQL &amp; Analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="section" id="publications">
+    <div class="container">
+      <h2 class="section-title reveal">Research Publications</h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;max-width:680px;" class="reveal">Peer-reviewed papers in IEEE conferences and international journals. Each entry includes the DOI, a direct paper link, and the presentation certificate where available.</p>
+      <div class="pub-grid reveal">
+
+        <!-- 1. Hybrid Consensus -->
+        <div class="card pub-item">
+          <h3>Hybrid Consensus Approach for Blockchain-Based Vehicular Communication</h3>
+          <div class="venue">IEEE ICPC2T 2022 · March 2022 · DOI: 10.1109/ICPC2T53885.2022.9776995</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.1109/ICPC2T53885.2022.9776995" target="_blank" rel="noopener">DOI →</a>
+            <a href="https://ieeexplore.ieee.org/abstract/document/9776995" target="_blank" rel="noopener">IEEE Xplore →</a>
+            <a class="cert-link" href="https://drive.google.com/file/d/1ZHoyQWa1B2P2kOTvsoLSJCEe1Uk5O5lg/view?usp=sharing" target="_blank" rel="noopener">Certificate →</a>
+          </div>
+        </div>
+
+        <!-- 2. Survey on Blockchain Security -->
+        <div class="card pub-item">
+          <h3>A Survey on the Security and Privacy of Blockchain Systems</h3>
+          <div class="venue">IJSREM, Vol. 6, Issue 1 · Jan 2022 · DOI: 10.55041/IJSREM11514</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.55041/IJSREM11514" target="_blank" rel="noopener">DOI →</a>
+            <a href="http://ijsrem.com/download/a-survey-on-the-security-and-privacy-of-blockchain-systems/" target="_blank" rel="noopener">Paper →</a>
+            <a class="cert-link" href="https://drive.google.com/file/d/1E-bLAZHk2c2eVHwD3-d61FIoWXts8EZ0/view?usp=sharing" target="_blank" rel="noopener">Certificate →</a>
+          </div>
+        </div>
+
+        <!-- 3. 5G Vehicular Networks -->
+        <div class="card pub-item">
+          <h3>Privacy and Security Issues and Challenges in 5G Enabled Vehicular Networks</h3>
+          <div class="venue">IJRAR, Vol. 9, Issue 1 · Jan 2022 · DOI: 10.5281/zenodo.5893281</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.5281/zenodo.5893281" target="_blank" rel="noopener">DOI →</a>
+            <a href="https://www.ijrar.org/papers/IJRAR22A1316.pdf" target="_blank" rel="noopener">Paper →</a>
+            <a class="cert-link" href="https://drive.google.com/file/d/1T_T9Y-RSjvYRoq0I3VTgJ0ZDEBQz7sRB/view?usp=sharing" target="_blank" rel="noopener">Certificate →</a>
+          </div>
+        </div>
+
+        <!-- 4. Software Defect Prediction -->
+        <div class="card pub-item">
+          <h3>A Case Study on Software Defect Prediction</h3>
+          <div class="venue">IRJET, Vol. 8, Issue 12 · Dec 2021 · DOI: 10.13140/RG.2.2.27691.36642</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.13140/RG.2.2.27691.36642" target="_blank" rel="noopener">DOI →</a>
+            <a href="https://www.irjet.net/archives/V8/i12/IRJET-V8I12227.pdf" target="_blank" rel="noopener">Paper →</a>
+            <a class="cert-link" href="https://drive.google.com/file/d/1cB3ZCGgxqIsOCgTJhwyBb3SYM822xZXY/view?usp=sharing" target="_blank" rel="noopener">Certificate →</a>
+          </div>
+        </div>
+
+        <!-- 5. Palm Print -->
+        <div class="card pub-item">
+          <h3>Palm Print Recognition and Authentication Using Digital Image Processing</h3>
+          <div class="venue">IJCRT, Vol. 9, Issue 12 · Dec 2021 · DOI: 10.5281/zenodo.5822560</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.5281/zenodo.5822560" target="_blank" rel="noopener">DOI →</a>
+            <a href="https://ijcrt.org/viewfull.php?&p_id=IJCRT2112260" target="_blank" rel="noopener">Paper →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:1rem;color:var(--text-muted);font-size:.85rem;" class="reveal">
+        🏅 Best Athlete (NIT Raipur, 3×) · 8 Gold, 5 Silver, 3 Bronze · 6 National Marathons · Best Scout (2011)
+      </p>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section class="section" id="downloads">
+    <div class="container">
+      <h2 class="section-title reveal">Downloads</h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;max-width:680px;" class="reveal">Download my latest resume and cover letter. Both PDFs are kept in sync with this site.</p>
+      <div class="downloads-grid">
+        <div class="download-card reveal"><div class="icon">📄</div><h3>Resume / CV</h3><p>Full 4-page resume with complete work history, education, publications, and certifications.</p><a class="btn btn-primary" href="Rajesh_Kumar_Resume.pdf" download>Download Resume (PDF)</a></div>
+        <div class="download-card reveal"><div class="icon">✉️</div><h3>Cover Letter</h3><p>Tailored cover letter for Senior Data Engineer / Lead Data Engineer roles.</p><a class="btn btn-primary" href="Rajesh_Kumar_Cover_Letter.pdf" download>Download Cover Letter (PDF)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title reveal">Services &amp; Consultation</h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;max-width:680px;" class="reveal">Whether you need career guidance, freelance data engineering, technical consulting, or help with websites, apps, NGO setup, ads, phone tracing, or RTI services — choose the engagement that fits your needs. Paid sessions are booked securely through <strong>Topmate</strong>; custom inquiries go through the form below, or message me directly on <strong>WhatsApp</strong>.</p>
+
+      <div class="services-grid">
+        <!-- Career Counselling -->
+        <div class="service-card reveal"><div class="service-icon">🎯</div><h3>Career Counselling &amp; Job Guidance</h3><p>Personalised roadmap for transitioning into Data Engineering or Analytics. Skill gap analysis, project recommendations, and a 30-day action plan.</p><div class="price">via Topmate · 1:1 Video Session</div><a href="https://topmate.io/krajesh/1479673" target="_blank" rel="noopener" class="btn btn-primary">Book on Topmate</a></div>
+        <!-- Mock Interview -->
+        <div class="service-card reveal"><div class="service-icon">🎤</div><h3>Mock Data Engineering Interview</h3><p>Realistic 45-minute mock interview covering SQL, PySpark, system design, and behavioural rounds. Detailed feedback report included.</p><div class="price">via Topmate · 45 mins</div><a href="https://topmate.io/krajesh/1514021/pay" target="_blank" rel="noopener" class="btn btn-primary">Book on Topmate</a></div>
+        <!-- Resume / CV -->
+        <div class="service-card reveal"><div class="service-icon">📄</div><h3>ATS-Optimized Resume &amp; CV</h3><p>Long-format and one-page ATS-optimized CV for Data Engineering roles. Includes LinkedIn profile overhaul guidance.</p><div class="price">via Topmate · Digital Product + Review</div><a href="https://topmate.io/krajesh/1479814" target="_blank" rel="noopener" class="btn btn-primary">Get on Topmate</a></div>
+        <!-- Freelance Data Engineering -->
+        <div class="service-card reveal"><div class="service-icon">⚙️</div><h3>Freelance Data Engineering</h3><p>End-to-end pipeline development, cloud migration, data warehouse design, or real-time streaming implementation. Scoped per project.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="freelance">Request a Quote</a></div>
+        <!-- Technical Consultation -->
+        <div class="service-card reveal"><div class="service-icon">🧠</div><h3>Technical Consultation</h3><p>Architecture reviews, tool selection (Snowflake vs. Databricks vs. Redshift), performance tuning, or cost-optimization audits.</p><div class="price">Hourly / package · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="consulting">Request Consultation</a></div>
+        <!-- NGO Setup -->
+        <div class="service-card reveal"><div class="service-icon">🌱</div><h3>NGO Setup &amp; Management</h3><p>End-to-end legal, documentation, and operational support for establishing and managing an NGO. Also includes website and app MVP support.</p><div class="price">via Topmate · 30 mins · 11-product package</div><a href="https://topmate.io/krajesh/1479675" target="_blank" rel="noopener" class="btn btn-primary">Book on Topmate</a></div>
+
+        <!-- EXTRA SERVICES -->
+        <div class="service-card reveal"><div class="service-icon">🌐</div><h3>Website Design</h3><p>Professional, responsive websites for individuals, startups, and NGOs. Static or CMS-based, optimised for speed and SEO.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="website">Request a Quote</a></div>
+        <div class="service-card reveal"><div class="service-icon">📱</div><h3>App Design</h3><p>UI/UX design and MVP development for mobile applications. Wireframes, prototypes, and front-end implementation.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="app">Request a Quote</a></div>
+        <div class="service-card reveal"><div class="service-icon">📢</div><h3>Ads Integrations</h3><p>Google Ads, Meta Ads, and analytics integration for small businesses. Conversion tracking and campaign setup.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="ads">Request a Quote</a></div>
+        <div class="service-card reveal"><div class="service-icon">📍</div><h3>Phone Tracing</h3><p>Assistance with phone number tracing and verification services for legitimate business or personal use cases.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="phone">Request a Quote</a></div>
+        <div class="service-card reveal"><div class="service-icon">📜</div><h3>RTI Services</h3><p>End-to-end assistance with Right to Information (RTI) applications, drafting, filing, and follow-up.</p><div class="price">Custom quote · Inquiry required</div><a href="#inquiry" class="btn btn-outline" data-service="rti">Request a Quote</a></div>
+      </div>
+
+      <div class="topmate-banner reveal">
+        <p>🔗 Browse all paid services, digital products, and priority DM options on my Topmate profile.</p>
+        <a href="https://topmate.io/krajesh" target="_blank" rel="noopener" class="btn btn-primary">View Full Topmate Profile →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY FORMS -->
+  <section class="section" id="inquiry">
+    <div class="container">
+      <h2 class="section-title reveal">Get in Touch</h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;max-width:680px;" class="reveal">For paid 1:1 sessions, book directly on Topmate. For custom freelance projects, technical consulting, or any of the services above, submit the form and I will respond within 2 business days. Every submission also triggers an instant <strong>WhatsApp alert</strong> to my phone.</p>
+
+      <div class="form-wrapper">
+        <!-- FREELANCE FORM -->
+        <div class="form-panel reveal">
+          <h3>💼 Project / Service Inquiry</h3>
+          <p class="sub">Tell me about your project or the service you need.</p>
+          <form id="freelanceForm" action="https://formspree.io/f/YOUR_FREELANCE_FORM_ID" method="POST">
+            <input type="hidden" name="_subject" value="Project Inquiry — Rajesh Kumar Portfolio">
+            <input type="hidden" name="_replyto" value="">
+            <input type="hidden" name="form_type" value="freelance">
+            <div class="form-group"><label for="f-name">Full Name *</label><input type="text" id="f-name" name="name" required placeholder="Your name" autocomplete="name"></div>
+            <div class="form-group"><label for="f-email">Email *</label><input type="email" id="f-email" name="email" required placeholder="you@company.com" autocomplete="email"></div>
+            <div class="form-group"><label for="f-phone">WhatsApp / Phone</label><input type="tel" id="f-phone" name="phone" placeholder="+91..." autocomplete="tel"></div>
+            <div class="form-group"><label for="f-company">Company / Organization</label><input type="text" id="f-company" name="company" placeholder="Company name" autocomplete="organization"></div>
+            <div class="form-group"><label for="f-project-type">Service / Project Type *</label>
+              <select id="f-project-type" name="project_type" required>
+                <option value="">Select one</option>
+                <option>ETL / ELT Pipeline Development</option>
+                <option>Cloud Data Warehouse (Snowflake / Redshift)</option>
+                <option>Real-Time Streaming (Kafka / Kinesis)</option>
+                <option>Databricks / PySpark Engineering</option>
+                <option>Data Migration &amp; Architecture</option>
+                <option>Website Design</option>
+                <option>App Design</option>
+                <option>NGO Setup &amp; Management</option>
+                <option>Ads Integrations</option>
+                <option>Phone Tracing</option>
+                <option>RTI Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="f-message">Project Description *</label><textarea id="f-message" name="message" required placeholder="Describe scope, timeline, and any specific technologies..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry</button>
+            <div class="form-success" id="f-success"></div>
+            <p class="form-note">Powered by Formspree + WhatsApp alert · Replies to notify2rajesh@gmail.com</p>
+          </form>
+        </div>
+
+        <!-- CONSULTING FORM -->
+        <div class="form-panel reveal">
+          <h3>🛠️ Technical Consultation Inquiry</h3>
+          <p class="sub">Request an architecture review, audit, or advisory session.</p>
+          <form id="consultingForm" action="https://formspree.io/f/YOUR_CONSULTING_FORM_ID" method="POST">
+            <input type="hidden" name="_subject" value="Consultation Inquiry — Rajesh Kumar Portfolio">
+            <input type="hidden" name="_replyto" value="">
+            <input type="hidden" name="form_type" value="consulting">
+            <div class="form-group"><label for="c-name">Full Name *</label><input type="text" id="c-name" name="name" required placeholder="Your name" autocomplete="name"></div>
+            <div class="form-group"><label for="c-email">Email *</label><input type="email" id="c-email" name="email" required placeholder="you@email.com" autocomplete="email"></div>
+            <div class="form-group"><label for="c-phone">WhatsApp / Phone</label><input type="tel" id="c-phone" name="phone" placeholder="+91..." autocomplete="tel"></div>
+            <div class="form-group"><label for="c-area">Consultation Area *</label>
+              <select id="c-area" name="consultation_area" required>
+                <option value="">Select one</option>
+                <option>Data Architecture Review</option>
+                <option>Cloud Cost Optimization</option>
+                <option>Snowflake / Databricks Tooling Strategy</option>
+                <option>Real-Time Streaming Design</option>
+                <option>GenAI / Agentic AI Feasibility</option>
+                <option>Career / Team Mentoring (Corporate)</option>
+                <option>Other Technical Advisory</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="c-context">Current Stack / Context</label><input type="text" id="c-context" name="current_stack" placeholder="e.g., Azure + Databricks + Snowflake"></div>
+            <div class="form-group"><label for="c-message">What challenge are you facing? *</label><textarea id="c-message" name="message" required placeholder="Describe the problem, constraints, and desired outcome..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Request Consultation</button>
+            <div class="form-success" id="c-success"></div>
+            <p class="form-note">Powered by Formspree + WhatsApp alert · Replies to notify2rajesh@gmail.com</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-social">
+        <a class="social-btn" href="https://github.com/iiitchamp" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.77 1.06.77 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+        <a class="social-btn" href="https://linkedin.com/in/krajesh07" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.4v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a class="social-btn" href="https://wa.me/918810841429" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 0 0 5 1.27c5.55 0 10.05-4.5 10.05-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.34a8.3 8.3 0 0 1-4.24-1.16l-.3-.18-3 .79.8-2.93-.2-.31a8.29 8.29 0 0 1-1.27-4.42c0-4.6 3.75-8.34 8.36-8.34a8.34 8.34 0 0 1 0 16.68z"/></svg></a>
+        <a class="social-btn" href="https://topmate.io/krajesh" target="_blank" rel="noopener" aria-label="Topmate" title="Topmate"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm0 4.84L19.1 19H4.9L12 6.84zM11 10h2v4h-2zm0 5h2v2h-2z"/></svg></a>
+        <a class="social-btn" href="mailto:notify2rajesh@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        <a class="social-btn" href="tel:+918810841429" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg></a>
+        <a class="social-btn" href="https://iiitchamp.github.io" target="_blank" rel="noopener" aria-label="Website" title="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-3a15.6 15.6 0 0 0-1.38-3.56A8.02 8.02 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.13 8.13 0 0 1 0-4h3.44a16.6 16.6 0 0 0-.14 2c0 .68.05 1.34.14 2H4.26zm.81 2h3a15.6 15.6 0 0 0 1.38 3.56A8.02 8.02 0 0 1 5.07 16zm3-8h-3a8.02 8.02 0 0 1 4.38-3.56A15.6 15.6 0 0 0 8.07 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.34.16-2h4.68c.1.66.16 1.32.16 2 0 .68-.06 1.34-.16 2zm.19 5.56A15.6 15.6 0 0 0 15.91 16h3a8.02 8.02 0 0 1-4.38 3.56zM16.3 14a16.6 16.6 0 0 0 .14-2c0-.68-.05-1.34-.14-2h3.44a8.13 8.13 0 0 1 0 4h-3.44z"/></svg></a>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:notify2rajesh@gmail.com">notify2rajesh@gmail.com</a>
+        <a href="tel:+918810841429">+91 8810841429</a>
+        <a href="https://wa.me/918810841429" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/iiitchamp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/krajesh07" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://topmate.io/krajesh" target="_blank" rel="noopener">Topmate</a>
+        <a href="#downloads">Resume</a>
+        <a href="#downloads">Cover Letter</a>
+        <a href="#publications">Research</a>
+      </div>
+      <p>© <span id="year"></span> Rajesh Kumar · Sonbhadra, UP, India</p>
+      <p style="margin-top:.3rem;">Built for GitHub Pages · Fully responsive · Dark / Light / Eye-friendly themes</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       WHATSAPP QUICK-ENQUIRY WIDGET
+       ============================================================ -->
+  <div class="wa-widget">
+    <div class="wa-panel" id="waPanel" role="dialog" aria-label="WhatsApp quick enquiry">
+      <div class="wa-panel-head">
+        <span class="wa-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Rajesh Kumar</strong>
+          <small>Usually replies within a few hours</small>
+        </div>
+        <button class="wa-close" id="waClose" aria-label="Close WhatsApp panel">×</button>
+      </div>
+      <div class="wa-panel-body">
+        <p class="wa-hint">Tap a service to start a WhatsApp chat:</p>
+        <div class="wa-list" id="waList"></div>
+      </div>
+    </div>
+    <button class="wa-fab" id="waFab" aria-label="Open WhatsApp quick enquiry" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46s1.06 2.85 1.2 3.05c.15.2 2.08 3.18 5.04 4.46.7.3 1.25.48 1.68.62.71.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 0 0 5 1.27h.01c5.54 0 10.04-4.5 10.04-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.34h-.01a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3 .79.8-2.93-.2-.31a8.29 8.29 0 0 1-1.27-4.42c0-4.6 3.75-8.34 8.36-8.34a8.34 8.34 0 0 1 0 16.68z"/></svg>
+    </button>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* ============================================================
+       1) CONFIG — EDIT THESE TWO LINES ONLY
+       ============================================================ */
+    var WA_NUMBER    = '918810841429';  // Your WhatsApp (international format, no + and no spaces)
+    var CALLMEBOT_KEY = '';             // CallMeBot API key, e.g. '1234567' (see setup notes)
+    var WA_NAME       = 'Rajesh Kumar';
+
+    var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.5 1.34 5.02L2 22l5.05-1.32a10 10 0 0 0 5 1.27c5.55 0 10.05-4.5 10.05-10.05C22.1 6.5 17.6 2 12.05 2zm0 18.34a8.3 8.3 0 0 1-4.24-1.16l-.3-.18-3 .79.8-2.93-.2-.31a8.29 8.29 0 0 1-1.27-4.42c0-4.6 3.75-8.34 8.36-8.34a8.34 8.34 0 0 1 0 16.68z"/></svg>';
+
+    /* Build a click-to-chat link with a pre-filled message */
+    function waLink(text) {
+      return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    }
+
+    /* Send a WhatsApp alert to the OWNER using CallMeBot.
+       Silently no-ops when CALLMEBOT_KEY is empty. */
+    function notifyOwnerWhatsApp(text) {
+      if (!CALLMEBOT_KEY) {
+        console.info('[WhatsApp] CALLMEBOT_KEY not set — owner alert skipped. See setup notes.');
+        return;
+      }
+      var body = text.length > 900 ? text.slice(0, 900) + '…' : text;
+      var url = 'https://api.callmebot.com/whatsapp.php'
+              + '?phone='  + encodeURIComponent('+' + WA_NUMBER)
+              + '&text='   + encodeURIComponent(body)
+              + '&apikey=' + encodeURIComponent(CALLMEBOT_KEY);
+      // Image ping: fire-and-forget GET, no CORS problems on GitHub Pages
+      var img = new Image();
+      img.onload = img.onerror = function () { img.onload = img.onerror = null; };
+      img.src = url;
+    }
+
+    /* ============================================================
+       2) THEME SWITCHER
+       ============================================================ */
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('themeBtn');
+      var icons = { dark: '🌙', light: '☀️', eye: '👁️' }, order = ['dark','light','eye'];
+      function apply(t) { root.setAttribute('data-theme', t); btn.textContent = icons[t]; btn.title = 'Theme: ' + t.charAt(0).toUpperCase() + t.slice(1); try { localStorage.setItem('theme', t); } catch(e){} }
+      btn.addEventListener('click', function () { var c = root.getAttribute('data-theme') || 'dark'; apply(order[(order.indexOf(c)+1)%order.length]); });
+      apply(root.getAttribute('data-theme') || 'dark');
+    })();
+
+    /* ============================================================
+       3) NAV TOGGLE
+       ============================================================ */
+    (function () {
+      var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+      toggle.addEventListener('click', function () { var open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); });
+      links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }); });
+    })();
+
+    /* ============================================================
+       4) CUSTOM CURSOR (delegated so dynamically added items work)
+       ============================================================ */
+    (function () {
+      if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+      var rx = innerWidth/2, ry = innerHeight/2, mx = rx, my = ry;
+      document.body.classList.add('cursor-enabled');
+      document.addEventListener('mousemove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+      });
+      (function anim() {
+        rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+        ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+        requestAnimationFrame(anim);
+      })();
+      var HOVER = 'a,button,.tag,.service-card,.download-card,.social-btn,input,textarea,select,label';
+      document.addEventListener('mouseover', function (e) { if (e.target.closest && e.target.closest(HOVER)) ring.classList.add('hovering'); });
+      document.addEventListener('mouseout',  function (e) { if (e.target.closest && e.target.closest(HOVER)) ring.classList.remove('hovering'); });
+    })();
+
+    /* ============================================================
+       5) SCROLL PROGRESS + BACK TO TOP
+       ============================================================ */
+    (function () {
+      var p = document.querySelector('.scroll-progress'), bt = document.getElementById('backTop');
+      function upd() { var h = document.documentElement; p.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'; bt.classList.toggle('show', h.scrollTop > 400); }
+      addEventListener('scroll', upd, { passive: true }); upd();
+      bt.addEventListener('click', function(){ scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+
+    /* ============================================================
+       6) SCROLL REVEAL
+       ============================================================ */
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('visible')}); return; }
+      var o = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(e){o.observe(e)});
+    })();
+
+    /* ============================================================
+       7) WHATSAPP QUICK-ENQUIRY WIDGET
+       ============================================================ */
+    (function () {
+      var SERVICES = [
+        'Career Counselling & Job Guidance',
+        'Mock Data Engineering Interview',
+        'ATS-Optimized Resume / CV',
+        'Freelance Data Engineering',
+        'Technical Consultation',
+        'NGO Setup & Management',
+        'Website Design',
+        'App Design',
+        'Ads Integrations',
+        'Phone Tracing',
+        'RTI Services'
+      ];
+
+      var list = document.getElementById('waList');
+      SERVICES.forEach(function (s) {
+        var a = document.createElement('a');
+        a.href = waLink("Hi " + WA_NAME + ", I found your portfolio and I'd like to enquire about: " + s + ".");
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = s;
+        list.appendChild(a);
+      });
+
+      var alt = document.createElement('a');
+      alt.className = 'wa-alt';
+      alt.href = '#inquiry';
+      alt.textContent = 'Other enquiry — use the form';
+      list.appendChild(alt);
+
+      var fab = document.getElementById('waFab'),
+          panel = document.getElementById('waPanel'),
+          closeBtn = document.getElementById('waClose');
+
+      function openPanel()  { panel.classList.add('open');  fab.setAttribute('aria-expanded', 'true'); }
+      function closePanel() { panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); }
+
+      fab.addEventListener('click', function () { panel.classList.contains('open') ? closePanel() : openPanel(); });
+      closeBtn.addEventListener('click', closePanel);
+      list.addEventListener('click', function (e) { if (e.target.closest('a')) closePanel(); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.wa-widget')) closePanel(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+    })();
+
+    /* ============================================================
+       8) ADD A WHATSAPP BUTTON TO EVERY SERVICE CARD
+       ============================================================ */
+    (function () {
+      document.querySelectorAll('.service-card').forEach(function (card) {
+        var title = card.querySelector('h3');
+        var name = title ? title.textContent.trim() : 'your services';
+        var a = document.createElement('a');
+        a.className = 'btn btn-wa';
+        a.href = waLink("Hi " + WA_NAME + ", I'd like to enquire about: " + name + ".");
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.innerHTML = WA_ICON + 'WhatsApp Enquiry';
+        card.appendChild(a);
+      });
+    })();
+
+    /* ============================================================
+       9) PREFILL FORM FROM "REQUEST A QUOTE" BUTTONS
+       ============================================================ */
+    document.querySelectorAll('[data-service]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = b.getAttribute('data-service');
+        setTimeout(function () {
+          var f = document.getElementById('f-message');
+          if (f && !f.value) { f.value = 'I would like to discuss ' + s + ' services. '; f.focus(); }
+        }, 400);
+      });
+    });
+
+    /* ============================================================
+       10) DYNAMIC YEAR
+       ============================================================ */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ============================================================
+       11) FORMS — Formspree POST + WHATSAPP ALERT TO OWNER
+       ============================================================ */
+    (function () {
+      function labelFor(form, el) {
+        if (el.id) {
+          var l = form.querySelector('label[for="' + el.id + '"]');
+          if (l) return l.textContent.replace('*', '').trim();
+        }
+        return el.name;
+      }
+
+      function buildSummary(form, data) {
+        var kind = form.id === 'consultingForm' ? 'Consultation' : 'Project/Service';
+        var lines = ['🔔 New ' + kind + ' enquiry', '— ' + location.host + ' —'];
+        form.querySelectorAll('input[name], select[name], textarea[name]').forEach(function (el) {
+          if (el.type === 'hidden') return;
+          var v = (data.get(el.name) || '').toString().trim();
+          if (!v) return;
+          lines.push(labelFor(form, el) + ': ' + v);
+        });
+        lines.push('🕒 ' + new Date().toLocaleString());
+        return lines.join('\n');
+      }
+
+      function showSuccess(form, summary, note) {
+        var box = form.querySelector('.form-success');
+        if (!box) return;
+        box.innerHTML = '✅ Thank you! Your enquiry has been received and I have been alerted on WhatsApp.'
+          + (note ? ' ' + note : '')
+          + '<br><a href="' + waLink(summary) + '" target="_blank" rel="noopener" '
+          + 'style="font-weight:700;color:inherit;text-decoration:underline;">Send it directly on WhatsApp →</a>';
+        box.classList.add('show');
+        setTimeout(function () { box.classList.remove('show'); }, 20000);
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (form.dataset.busy === '1') return;
+
+          var btn  = form.querySelector('button[type=submit]');
+          var orig = btn.textContent;
+          var data = new FormData(form);
+          var summary = buildSummary(form, data);
+          var action = form.getAttribute('action') || '';
+          var configured = action.indexOf('YOUR_') === -1;   // Formspree ID replaced?
+
+          form.dataset.busy = '1';
+          btn.textContent = 'Sending…';
+          btn.disabled = true;
+
+          var request = configured
+            ? fetch(action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+            : Promise.resolve({ ok: true, skipped: true });
+
+          request.then(function (r) {
+            if (!r.ok) throw new Error('Formspree rejected the submission');
+            notifyOwnerWhatsApp(summary);            // ⬅ WhatsApp alert to you
+            showSuccess(form, summary);
+            form.reset();
+          }).catch(function () {
+            notifyOwnerWhatsApp(summary + '\n(⚠ email copy failed)');  // still alert you
+            showSuccess(form, summary, 'The email copy could not be delivered — please send it on WhatsApp below.');
+          }).finally(function () {
+            btn.textContent = orig;
+            btn.disabled = false;
+            form.dataset.busy = '0';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
