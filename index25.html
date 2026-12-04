@@ -584,9 +584,9 @@
         <div class="form-panel reveal">
           <h3>💼 Project / Service Inquiry</h3>
           <p class="sub">Tell me about your project or the service you need.</p>
-          <form id="freelanceForm" action="https://formspree.io/f/YOUR_FREELANCE_FORM_ID" method="POST">
+          <form id="freelanceForm" action="https://splitforms.com/api/submit" method="POST">
+            <input type="hidden" name="access_key" value="YOUR_SPLITFORMS_KEY">
             <input type="hidden" name="_subject" value="Project Inquiry — Rajesh Kumar Portfolio">
-            <input type="hidden" name="_replyto" value="">
             <input type="hidden" name="form_type" value="freelance">
             <div class="form-group"><label for="f-name">Full Name *</label><input type="text" id="f-name" name="name" required placeholder="Your name" autocomplete="name"></div>
             <div class="form-group"><label for="f-email">Email *</label><input type="email" id="f-email" name="email" required placeholder="you@company.com" autocomplete="email"></div>
@@ -612,7 +612,7 @@
             <div class="form-group"><label for="f-message">Project Description *</label><textarea id="f-message" name="message" required placeholder="Describe scope, timeline, and any specific technologies..."></textarea></div>
             <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry</button>
             <div class="form-success" id="f-success"></div>
-            <p class="form-note">Powered by Formspree + WhatsApp alert via FormBeep · Replies to notify2rajesh@gmail.com</p>
+            <p class="form-note">Powered by SplitForms + WhatsApp alert · Replies to notify2rajesh@gmail.com</p>
           </form>
         </div>
 
@@ -620,9 +620,9 @@
         <div class="form-panel reveal">
           <h3>🛠️ Technical Consultation Inquiry</h3>
           <p class="sub">Request an architecture review, audit, or advisory session.</p>
-          <form id="consultingForm" action="https://formspree.io/f/YOUR_CONSULTING_FORM_ID" method="POST">
+          <form id="consultingForm" action="https://splitforms.com/api/submit" method="POST">
+            <input type="hidden" name="access_key" value="YOUR_SPLITFORMS_KEY">
             <input type="hidden" name="_subject" value="Consultation Inquiry — Rajesh Kumar Portfolio">
-            <input type="hidden" name="_replyto" value="">
             <input type="hidden" name="form_type" value="consulting">
             <div class="form-group"><label for="c-name">Full Name *</label><input type="text" id="c-name" name="name" required placeholder="Your name" autocomplete="name"></div>
             <div class="form-group"><label for="c-email">Email *</label><input type="email" id="c-email" name="email" required placeholder="you@email.com" autocomplete="email"></div>
@@ -643,7 +643,7 @@
             <div class="form-group"><label for="c-message">What challenge are you facing? *</label><textarea id="c-message" name="message" required placeholder="Describe the problem, constraints, and desired outcome..."></textarea></div>
             <button type="submit" class="btn btn-primary" style="width:100%;">Request Consultation</button>
             <div class="form-success" id="c-success"></div>
-            <p class="form-note">Powered by Formspree + WhatsApp alert via FormBeep · Replies to notify2rajesh@gmail.com</p>
+            <p class="form-note">Powered by SplitForms + WhatsApp alert · Replies to notify2rajesh@gmail.com</p>
           </form>
         </div>
       </div>
@@ -702,14 +702,6 @@
   </div>
 
   <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-
-  <!-- ============================================================
-       FORMBEEP — WHATSAPP ALERTS FOR FORM SUBMISSIONS
-       ============================================================ -->
-  <script
-    src="https://api.formbeep.com/v1/s/formbeep.js"
-    data-api-key="fbp_REPLACE_WITH_YOUR_KEY">
-  </script>
 
   <!-- ============================================================
        ELFSIGHT AI CHATBOT — FREE AI SUPPORT FOR VISITORS
@@ -877,19 +869,19 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     /* ============================================================
-       11) FORMS — Formspree POST (WhatsApp alert handled by FormBeep)
+       11) FORMS — SplitForms handles POST + WhatsApp alert
        ============================================================ */
     (function () {
       document.querySelectorAll('form').forEach(function (form) {
         form.addEventListener('submit', function (e) {
           var action = form.getAttribute('action') || '';
-          if (action.indexOf('YOUR_') !== -1) {
+          if (action.indexOf('YOUR_SPLITFORMS_KEY') !== -1) {
             e.preventDefault();
-            alert('Formspree endpoint not configured. Replace YOUR_FREELANCE_FORM_ID and YOUR_CONSULTING_FORM_ID with your actual Formspree IDs.');
+            alert('SplitForms access key not configured. Replace YOUR_SPLITFORMS_KEY with your actual key from the SplitForms dashboard.');
             return;
           }
-          /* FormBeep's script watches the form and sends the WhatsApp alert automatically.
-             We still let the form POST to Formspree for email storage. */
+          /* SplitForms handles the POST to https://splitforms.com/api/submit
+             and sends the WhatsApp alert (configured in the SplitForms dashboard). */
         });
       });
     })();
